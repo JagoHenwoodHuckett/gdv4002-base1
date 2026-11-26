@@ -53,6 +53,7 @@ int main(void) {
 
 	//
 	// Set callback functions
+	setUpdateFunction(myUpdate);
 	//
 	
 
@@ -66,9 +67,10 @@ int main(void) {
 	return 0;
 }
 
-void myUpdate(GLFWwindow* window, double tDelta) 
+void myUpdate(GLFWwindow* window, double tDelta)
 {
-
+	float player1RotationSpeed = glm::radians(90.0f);
+	GameObject2D* player1 = getObject("player1");
+	player1->orientation += player1RotationSpeed * tDelta;
 }
-
 
